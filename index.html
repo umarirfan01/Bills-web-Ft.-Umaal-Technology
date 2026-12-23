@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMAAL Technologies | Grocery &amp; Shop Billing</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card: #151921;
+      --gold: #D4AF37;
+      --gold-soft: #e7af47;
+      --cyan: #00F0FF;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 28px 5%;
+    }
+
+    .bill-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .bill-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .brand h1 { color: var(--gold-soft); font-size: 1.5rem; }
+    .brand p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .meta-grid, .customer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+    }
+
+    th {
+      color: var(--cyan);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      background: rgba(13, 15, 18, 0.65);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-gold { background: var(--gold); color: #0d0f12; }
+    .btn-cyan { background: transparent; color: var(--cyan); border: 1px solid var(--cyan); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; padding: 7px 11px; }
+
+    .bottom-bar {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .totals {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .total-row.grand {
+      color: var(--gold-soft);
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 768px) {
+      .bottom-bar { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .bill-shell { box-shadow: none; border: none; background: #fff; color: #000; }
+      .actions, .add-btn-wrap, .remove-col { display: none; }
+      input { border: none; background: transparent; color: #000; padding: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bill-shell">
+    <div class="bill-top">
+      <div class="brand">
+        <h1>UMAAL Technologies</h1>
+        <p>Innovation Meets Everyday Life • EST. 2026 • Shop &amp; Grocery Invoice</p>
+      </div>
+      <div class="meta-grid" style="margin:0; min-width:260px;">
+        <div>
+          <label for="invNo">Bill #</label>
+          <input id="invNo" value="INV-2026-001" />
+        </div>
+        <div>
+          <label for="invDate">Date</label>
+          <input id="invDate" type="date" />
+        </div>
+      </div>
+    </div>
+
+    <div class="customer-grid">
+      <div>
+        <label for="custName">Customer Name</label>
+        <input id="custName" placeholder="Walk-in Customer" />
+      </div>
+      <div>
+        <label for="custPhone">WhatsApp / Phone</label>
+        <input id="custPhone" placeholder="03xx-xxxxxxx" />
+      </div>
+      <div>
+        <label for="discountPct">Discount (%)</label>
+        <input id="discountPct" type="number" min="0" max="100" value="0" />
+      </div>
+      <div>
+        <label for="taxPct">Tax / GST (%)</label>
+        <input id="taxPct" type="number" min="0" max="100" value="0" />
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th style="width:100px;">Qty</th>
+            <th style="width:130px;">Rate (PKR)</th>
+            <th style="width:130px;">Total (PKR)</th>
+            <th class="remove-col" style="width:70px;">Remove</th>
+          </tr>
+        </thead>
+        <tbody id="billRows"></tbody>
+      </table>
+    </div>
+
+    <div class="add-btn-wrap" style="margin-bottom:18px;">
+      <button class="btn btn-cyan" type="button" id="addRowBtn">+ Add Item</button>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="actions">
+        <button class="btn btn-gold" type="button" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-cyan" type="button" id="copyReceiptBtn">Copy WhatsApp Receipt</button>
+      </div>
+
+      <div class="totals">
+        <div class="total-row"><span>Subtotal</span><strong id="subtotalVal">PKR 0</strong></div>
+        <div class="total-row"><span>Discount</span><strong id="discountVal">PKR 0</strong></div>
+        <div class="total-row"><span>Tax</span><strong id="taxVal">PKR 0</strong></div>
+        <div class="total-row grand"><span>Grand Total</span><span id="grandTotalVal">PKR 0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rowsEl = document.getElementById("billRows");
+    const fmt = (n) => "PKR " + Math.round(n).toLocaleString("en-PK");
+
+    document.getElementById("invDate").valueAsDate = new Date();
+
+    function addRow(name = "", qty = 1, rate = 0) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input class="item-name" placeholder="e.g. Basmati Rice 5kg / Earbuds" value="${name}"></td>
+        <td><input class="item-qty" type="number" min="1" step="0.5" value="${qty}"></td>
+        <td><input class="item-rate" type="number" min="0" step="1" value="${rate}"></td>
+        <td class="item-total" style="font-weight:700; color:#e7af47;">PKR 0</td>
+        <td class="remove-col"><button class="btn btn-danger" type="button">X</button></td>
+      `;
+      tr.querySelector(".btn-danger").addEventListener("click", () => {
+        tr.remove();
+        recalc();
+      });
+      tr.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", recalc));
+      rowsEl.appendChild(tr);
+      recalc();
+    }
+
+    function recalc() {
+      let subtotal = 0;
+      rowsEl.querySelectorAll("tr").forEach((tr) => {
+        const qty = parseFloat(tr.querySelector(".item-qty").value) || 0;
+        const rate = parseFloat(tr.querySelector(".item-rate").value) || 0;
+        const line = qty * rate;
+        tr.querySelector(".item-total").textContent = fmt(line);
+        subtotal += line;
+      });
+      const discPct = parseFloat(document.getElementById("discountPct").value) || 0;
+      const taxPct = parseFloat(document.getElementById("taxPct").value) || 0;
+      const discount = subtotal * (discPct / 100);
+      const afterDisc = Math.max(0, subtotal - discount);
+      const tax = afterDisc * (taxPct / 100);
+      const grand = afterDisc + tax;
+
+      document.getElementById("subtotalVal").textContent = fmt(subtotal);
+      document.getElementById("discountVal").textContent = "- " + fmt(discount);
+      document.getElementById("taxVal").textContent = "+ " + fmt(tax);
+      document.getElementById("grandTotalVal").textContent = fmt(grand);
+    }
+
+    document.getElementById("addRowBtn").addEventListener("click", () => addRow());
+    ["discountPct", "taxPct"].forEach((id) =>
+      document.getElementById(id).addEventListener("input", recalc)
+    );
+
+    document.getElementById("copyReceiptBtn").addEventListener("click", async () => {
+      const inv = document.getElementById("invNo").value;
+      const cust = document.getElementById("custName").value || "Customer";
+      const lines = [...rowsEl.querySelectorAll("tr")].map((tr) => {
+        const n = tr.querySelector(".item-name").value || "Item";
+        const q = tr.querySelector(".item-qty").value || 0;
+        const t = tr.querySelector(".item-total").textContent;
+        return `- ${n} x${q}: ${t}`;
+      });
+      const text = [
+        `*UMAAL Technologies* (${inv})`,
+        `Customer: ${cust}`,
+        ...lines,
+        `Total: ${document.getElementById("grandTotalVal").textContent}`
+      ].join("\n");
+      await navigator.clipboard?.writeText(text);
+      alert("Receipt copied for WhatsApp!");
+    });
+
+    addRow("Sugar (1kg)", 2, 160);
+    addRow("Cooking Oil (1L)", 1, 560);
+  </script>
+</body>
+</html>
